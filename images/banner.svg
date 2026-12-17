@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414">
+<title>TrainRadar Mobile • Android and iOS</title>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#041b31"/><stop offset="1" stop-color="#08445a"/></linearGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#86efdf" opacity=".12"/></pattern>
+</defs>
+<rect width="1200" height="414" fill="url(#bg)"/>
+<rect width="1200" height="414" fill="url(#grid)"/>
+<g fill="none" stroke="#46e7c4">
+<g opacity=".32"><circle cx="943" cy="207" r="286"/><circle cx="943" cy="207" r="214"/><circle cx="943" cy="207" r="149"/><path d="M943 207L1170 32M943 207L731 392"/></g>
+<path stroke-width="7" d="M568 414l166-166q15-15 37-15h252q21 0 38-17l139-139"/>
+<g fill="#06283d" stroke-width="7"><circle cx="680" cy="302" r="12"/><circle cx="1140" cy="137" r="12"/></g>
+</g>
+<g transform="translate(943 207)">
+<circle r="132" fill="#06283d" stroke="#46e7c4" stroke-width="5"/>
+<path d="M-36 49l-29 43M36 49l29 43M-52 77H52" stroke="white" stroke-width="9"/>
+<rect x="-65" y="-87" width="130" height="145" rx="27" fill="white"/>
+<rect x="-53" y="-54" width="106" height="57" rx="10" fill="#06283d"/>
+<path d="M0-55V4" stroke="white" stroke-width="6"/>
+<path d="M-19-71H19" stroke="#06283d" stroke-width="7" stroke-linecap="round"/>
+<circle cx="-36" cy="29" r="11" fill="#007568"/><circle cx="36" cy="29" r="11" fill="#007568"/>
+</g>
+<g font-family="Arial, sans-serif" fill="white">
+<text x="73" y="108" font-size="19" font-weight="bold" letter-spacing="5" fill="#46e7c4">INDIA  /  RAILWAY MAP</text>
+<text x="67" y="218" font-size="100" font-weight="bold" letter-spacing="-4">TrainRadar</text>
+<text x="73" y="270" font-size="30" fill="#c2e2eb">Find the train that just passed you.</text>
+<g font-size="18" font-weight="bold" text-anchor="middle">
+<rect x="73" y="311" width="124" height="40" rx="20" fill="#46e7c4"/><text x="135" y="338" fill="#06283d">Android</text>
+<rect x="210" y="311" width="81" height="40" rx="20" fill="#d7f7ff"/><text x="250" y="338" fill="#06283d">iOS</text>
+</g></g></svg>
