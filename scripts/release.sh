@@ -14,6 +14,7 @@ tag=v$name
 notes="releases/$tag.md"
 out="build/releases/$tag"
 apk="TrainRadar-$tag.apk"
+ipa="TrainRadar-$tag-unsigned.ipa"
 case ${1:-build} in
   publish)
     test -s "$notes" || { echo "Missing $notes" >&2; exit 1; }
@@ -43,6 +44,8 @@ test -r "$key" || { echo "Restore the original signing key at $key" >&2; exit 1;
 flutter pub get --enforce-lockfile
 flutter analyze --no-pub
 flutter test --no-pub
+flutter build ios --release --no-codesign --no-pub
+./scripts/package-ios.sh
 flutter build apk --release --no-pub
 mkdir -p "$out"
 unsigned=build/app/outputs/apk/release/app-release-unsigned.apk
@@ -62,7 +65,8 @@ echo "Verified $out/$apk"
 if [[ ${1:-build} = publish ]]; then
   test -z "$(git status --porcelain)" || { echo "Build changed tracked files" >&2; exit 1; }
   title=$(head -1 "$notes")
-  gh release create "$tag" "$out/$apk" "$out/SHA256SUMS" --repo "$repo" \
+  gh release create "$tag" "$out/$apk" "$out/SHA256SUMS" \
+    "$out/$ipa" "$out/$ipa.sha256" --repo "$repo" \
     --target "$(git rev-parse HEAD)" --title "$tag - ${title#\# }" \
     --notes "$(tail -n +2 "$notes")" --latest
 fi
