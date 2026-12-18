@@ -24,9 +24,8 @@
 
 ### Android
 
-1. Sign in to GitHub with an account that has repository access.
-2. Open the [latest release](https://github.com/itsmeshibintmz/trainradar-mobile/releases/latest) and download the APK under **Assets**.
-3. Open the file on your phone and follow the Android installation prompts.
+1. Open the [latest release](https://github.com/itsmeshibintmz/trainradar-mobile/releases/latest) and download the APK under **Assets**.
+2. Open the file on your phone and follow the Android installation prompts.
 
 If you installed the earlier debug APK, uninstall it once before installing the signed release. This clears its local data. Future signed releases can install over this version.
 
@@ -54,7 +53,7 @@ Website changes appear through the live site. Tag a new app version for wrapper 
 1. Increase both numbers in `pubspec.yaml`, for example from `1.0.0+1` to `1.0.1+2`.
 2. Add `releases/v1.0.1.md` following [the first release](releases/v1.0.0.md). The first heading becomes the release title. Separate website changes from app changes.
 3. Run `./scripts/release.sh` on the signing Mac. Test the signed APK from `build/releases/` over the previous version. Check the map, search, location denial, Back and offline retry. Check iOS with `flutter build ios --no-codesign` and test on a device when available.
-4. Commit and push to main, then run `./scripts/release.sh publish`. It rebuilds, verifies the signing certificate and version, and creates a private GitHub release with a tag, APK, notes and SHA-256 checksum.
+4. Commit and push to main, then run `./scripts/release.sh publish`. It rebuilds, verifies the signing certificate and version, and creates a public GitHub release with a tag, APK, notes and SHA-256 checksum.
 
 The maintainer script uses GitHub CLI, Android build tools 36.0.0, `~/.android/trainradar-mobile/release.p12` and the login Keychain item `com.itsmeshibintmz.trainradar.release`. Back up both securely outside Git. Losing the signing key prevents in-place Android updates.
 
@@ -70,4 +69,4 @@ Open an [issue](https://github.com/itsmeshibintmz/trainradar-mobile/issues) with
 
 ## Disclaimer
 
-This private project is independent of TrainRadar and Indian Railways. Sarthak Aggarwal created [TrainRadar](https://trainradar.co.in/). Its website supplies the map, data and web features, which require an internet connection. Location access is optional. Confirm distribution rights before sharing outside this repository.
+This project is independent of TrainRadar and Indian Railways. Sarthak Aggarwal created [TrainRadar](https://trainradar.co.in/). Its website supplies the map, data and web features, which require an internet connection. Location access is optional.

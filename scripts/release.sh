@@ -18,7 +18,7 @@ case ${1:-build} in
   publish)
     test -s "$notes" || { echo "Missing $notes" >&2; exit 1; }
     test -z "$(git status --porcelain)" || { echo "Commit changes first" >&2; exit 1; }
-    test "$(gh repo view "$repo" --json visibility --jq .visibility)" = PRIVATE
+    test "$(gh repo view "$repo" --json visibility --jq .visibility)" = PUBLIC
     test "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ||
       { echo "Push this commit to main first" >&2; exit 1; }
     # Reject duplicate versions and non-increasing Android build numbers.
